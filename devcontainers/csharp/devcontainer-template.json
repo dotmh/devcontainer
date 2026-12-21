@@ -12,9 +12,7 @@
       "description": "Which base image to use",
       "proposals": [
         "devcontainer-dotnet",
-        "devcontainer-cloud-dotnet",
-        "devcontainer-rocky-dotnet",
-        "devcontainer-rocky-cloud-dotnet"
+        "devcontainer-cloud-dotnet"
       ],
       "default": "devcontainer-dotnet"
     }

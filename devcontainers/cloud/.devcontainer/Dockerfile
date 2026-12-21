@@ -1,1 +1,1 @@
-FROM ghcr.io/dotmh/${templateOption:baseContainer}:latest
+FROM dotmh/devcontainer-cloud:latest

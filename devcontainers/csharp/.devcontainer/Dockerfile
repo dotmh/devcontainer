@@ -1,1 +1,1 @@
-FROM ghcr.io/dotmh/${templateOption:baseContainer}:latest
+FROM dotmh/${templateOption:baseContainer}:latest

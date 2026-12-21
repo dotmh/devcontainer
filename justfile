@@ -1,7 +1,6 @@
 namespace := "dotmh"
 devcontainer := "devcontainer"
 default_dockerfile := "Dockerfile"
-registry := "ghcr.io"
 latest := "latest"
 version_file := '.version'
 version := `\cat .version`
@@ -11,11 +10,7 @@ trivyError := "Please make sure Trivy is installed and in your path, see https:/
 # Build a docker container
 [group("Builds")]
 build CONTAINER=devcontainer DOCKERFILE=default_dockerfile BASE=devcontainer:
-    docker build -f ./containers/{{DOCKERFILE}} . \
-        --tag {{namespace}}/{{CONTAINER}}:{{version}} \
-        --tag {{registry}}/{{namespace}}/{{CONTAINER}}:{{version}} \
-        --tag {{registry}}/{{namespace}}/{{CONTAINER}}:latest \
-        --build-arg base={{BASE}}
+    docker build -f ./containers/{{DOCKERFILE}} . --tag {{namespace}}/{{CONTAINER}}:{{version}} --tag {{namespace}}/{{CONTAINER}}:latest --build-arg base={{BASE}}
 
 # Runs a ZSH shell on a docker container
 [group("Run")]
@@ -41,7 +36,7 @@ action-publish CONTAINER USERNAME : (login USERNAME) && (_publish CONTAINER)
 # Login to the registry within Github action to the registry
 [group("Publish")]
 login USERNAME:
-    echo $DOCKER_GIT_LOGIN | docker login {{registry}} --username {{USERNAME}} --password-stdin
+    echo $DOCKER_LOGIN_PASSWORD | docker login --username {{USERNAME}} --password-stdin
 
 # Show the version of the repo
 [group("Version")]
@@ -79,16 +74,14 @@ mac-unlock:
 [group("Builds")]
 build-base: 
     just build
-    just build devcontainer-rocky Rocky.Dockerfile
 
 # Build All Cloud Containers
 [group("Builds")]
 build-cloud:
     just build devcontainer-cloud Cloud.Dockerfile
-    just build devcontainer-rocky-cloud Rocky.Cloud.Dockerfile
 
 _publish CONTAINER=devcontainer:
-    docker push -a {{registry}}/{{namespace}}/{{CONTAINER}}
+    docker push -a {{namespace}}/{{CONTAINER}}
 
 _setTemplatesVersion:
     find . -name 'devcontainer-template.json' -type f -exec sed -i -E -e 's/[0-9]+\.[0-9]+\.[0-9]+/{{`\cat .version`}}/g' {} \;
