@@ -132,6 +132,7 @@ For use when developing applications on Rust, can be built on top of any base
 
 ## Bun
 
+- [Bun](devcontainers/bun/README.md)
 - [Base](devcontainers/base/README.md)
 - [Cloud](devcontainers/cloud/README.md)
 - [Node](devcontainers/node/README.md)

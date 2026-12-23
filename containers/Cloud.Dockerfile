@@ -1,4 +1,4 @@
-FROM ghcr.io/dotmh/devcontainer:latest
+FROM dotmh/devcontainer:latest
 
 LABEL org.opencontainers.image.source=https://github.com/dotmh/devcontainer
 LABEL org.opencontainers.image.licenses=apache-2.0

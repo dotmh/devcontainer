@@ -1,6 +1,6 @@
 ARG base=devcontainer
 
-FROM ghcr.io/dotmh/${base}:latest
+FROM dotmh/${base}:latest
 
 ARG version=LTS
 
