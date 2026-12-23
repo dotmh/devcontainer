@@ -12,9 +12,7 @@
       "description": "Which base image to use",
       "proposals": [
         "devcontainer-node",
-        "devcontainer-cloud-node",
-        "devcontainer-rocky-node",
-        "devcontainer-rocky-cloud-node"
+        "devcontainer-cloud-node"
       ],
       "default": "devcontainer-node"
     }

@@ -62,12 +62,9 @@ Containers marked as **Experimental** are ones where I am new ot the language an
 
 ## Base
 
-Choose the base Image to build on top off
+The base Image to build on top off
 
-![Static Badge](https://img.shields.io/badge/Rocky_Linux-10B981?style=for-the-badge&logo=rockylinux&logoColor=%23FFFFFF)
 ![Static Badge](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=%23FFFFFF)
-
-- [Rocky Linux](https://rockylinux.org/)
 - [Ubuntu](https://ubuntu.com/)
 
 ### Tools
@@ -80,7 +77,7 @@ Choose the base Image to build on top off
 
 ## Cloud
 
-Adds cloud tools to the Base images
+Adds cloud tools to the Base image
 
 ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white)
 ![DigitalOcean](https://img.shields.io/badge/DigitalOcean-%230167ff.svg?style=for-the-badge&logo=digitalOcean&logoColor=white)
@@ -107,34 +104,6 @@ For use with devloping applications on NodeJS can be built on top of any base
 - [NodeJS](https://nodejs.org/en)
 - [PNPM](https://pnpm.io/)
 - [NVM \[Node Version Manager\]](https://github.com/nvm-sh/nvm)
-
-## Go
-
-> [!WARNING]
-> Deprecated (2025-12-27)
-
-![Go](https://img.shields.io/badge/go-%2300ADD8.svg?style=for-the-badge&logo=go&logoColor=white)
-
-For use with developing applications on GO can be built on top of any base
-
-### Tools
-
-- [Go](https://go.dev/)
-
-## Kotlin
-
-> [!WARNING]
-> Deprecated (2025-12-27)
-
-![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white)
-
-For use with developing applications on Kotlin can be built on top of any base
-
-### Tools
-
-- [SDKMAN](https://sdkman.io/)
-- [Kotlin](https://kotlinlang.org/)
-- [KScript](https://github.com/kscripting/kscript)
 
 ## DotNet
 
@@ -163,10 +132,9 @@ For use when developing applications on Rust, can be built on top of any base
 
 ## Bun
 
-![Bun](https://img.shields.io/badge/Bun-%23000000.svg?style=for-the-badge&logo=bun&logoColor=white)
-
-For use when developing applications on Bun, can be built on top of any base
-
-### Tools
-
-- [Bun](https://bun.sh/)
+- [Bun](devcontainers/bun/README.md)
+- [Base](devcontainers/base/README.md)
+- [Cloud](devcontainers/cloud/README.md)
+- [Node](devcontainers/node/README.md)
+- [C#](devcontainers/csharp/README.md)
+- [Rust](devcontainers/rust/README.md)

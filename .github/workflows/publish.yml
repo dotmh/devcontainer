@@ -18,52 +18,28 @@ jobs:
           packages: write
           id-token: write
       steps:
-          - uses: actions/checkout@v4
-          - uses: extractions/setup-just@v3
+          - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+          - uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b # v3
             with:
               just-version: 1.42.4
           - name: Build base container
             run: just build
           - name: Publish base container
-            run: just action-publish devcontainer ${{ github.actor }}
+            run: just action-publish devcontainer "$DOCKER_LOGIN_USER_NAME"
             env: 
-              DOCKER_GIT_LOGIN: ${{secrets.GITHUB_TOKEN}}
+              DOCKER_LOGIN_PASSWORD: ${{secrets.DOCKER_PASSWORD}}
+              DOCKER_LOGIN_USER_NAME: ${{ vars.DOCKER_USER_NAME }}
           - name: Build base cloud container
             run: just build devcontainer-cloud Cloud.Dockerfile
           - name: Publish base cloud container
-            run: just action-publish devcontainer-cloud ${{ github.actor }}
+            run: just action-publish devcontainer-cloud "$DOCKER_LOGIN_USER_NAME"
             env: 
-              DOCKER_GIT_LOGIN: ${{secrets.GITHUB_TOKEN}}
-    
-    publish-rocky-bases:
-      runs-on: ubuntu-latest
-      permissions:
-          contents: read
-          packages: write
-          id-token: write
-      steps:
-          - uses: actions/checkout@v4
-          - uses: extractions/setup-just@v3
-            with:
-              just-version: 1.42.4       
-          - name: Build Rocky Linux base
-            run: just build devcontainer-rocky Rocky.Dockerfile
-          - name: Publish Rocky Linux base
-            run: just action-publish devcontainer-rocky ${{ github.actor }}
-            env: 
-              DOCKER_GIT_LOGIN: ${{secrets.GITHUB_TOKEN}}
-          - name: Build Rocky Linux Cloud
-            run: just build devcontainer-rocky-cloud Rocky.Cloud.Dockerfile
-          - name: Publish Rocky Linux Cloud
-            run: just action-publish devcontainer-rocky-cloud ${{ github.actor }}
-            env: 
-              DOCKER_GIT_LOGIN: ${{secrets.GITHUB_TOKEN}}
-
+              DOCKER_LOGIN_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+              DOCKER_LOGIN_USER_NAME: ${{ vars.DOCKER_USER_NAME }}   
     publishes-dev-containers:
       runs-on: ubuntu-latest
       needs: 
         - publish-bases
-        - publish-rocky-bases
       permissions:
         contents: read
         packages: write
@@ -87,23 +63,23 @@ jobs:
           base:
             - devcontainer
             - devcontainer-cloud
-            - devcontainer-rocky
-            - devcontainer-rocky-cloud
       steps:
-        - uses: actions/checkout@v4
-        - uses: extractions/setup-just@v3
+        - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        - uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b # v3
           with:
             just-version: 1.42.4
         - name: Login into the registry
-          run: just login ${{github.actor}}
+          run: just login "$DOCKER_LOGIN_USER_NAME"
           env: 
-            DOCKER_GIT_LOGIN: ${{secrets.GITHUB_TOKEN}}
+              DOCKER_LOGIN_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+              DOCKER_LOGIN_USER_NAME: ${{ vars.DOCKER_USER_NAME }}
         - name: Build base container
           run: just build ${{matrix.base}}-${{matrix.container.container}} ${{matrix.container.file}} ${{matrix.base}}
         - name: Publish base container
-          run: just action-publish ${{matrix.base}}-${{matrix.container.container}} ${{github.actor}}
-          env: 
-            DOCKER_GIT_LOGIN: ${{secrets.GITHUB_TOKEN}}
+          run: just action-publish ${{matrix.base}}-${{matrix.container.container}} "$DOCKER_LOGIN_USER_NAME"
+          env:
+            DOCKER_LOGIN_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+            DOCKER_LOGIN_USER_NAME: ${{ vars.DOCKER_USER_NAME }}
 
     publish-templates:
       runs-on: ubuntu-latest
@@ -113,9 +89,9 @@ jobs:
         packages: write
         id-token: write
       steps:
-          - uses: actions/checkout@v4
+          - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
           - name: "Publish Templates"
-            uses: devcontainers/action@v1
+            uses: devcontainers/action@bef2cf2d1a019b00b45e184f83035e01bd1972f3 # v1
             with:
               publish-templates: true
               base-path-to-templates: "./devcontainers"

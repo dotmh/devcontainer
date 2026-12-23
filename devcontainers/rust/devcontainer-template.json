@@ -12,9 +12,7 @@
       "description": "Which base image to use",
       "proposals": [
         "devcontainer-rust",
-        "devcontainer-cloud-rust",
-        "devcontainer-rocky-rust",
-        "devcontainer-rocky-cloud-rust"
+        "devcontainer-cloud-rust"
       ],
       "default": "devcontainer-rust"
     }
