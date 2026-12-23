@@ -202,20 +202,20 @@ function compare_fields {
 
 function compare_version {
   local first=$1 second=$2 order
-  local V V_
-  validate_version "$first" V
-  validate_version "$second" V_
+  local first_parts second_parts
+  validate_version "$first" first_parts
+  validate_version "$second" second_parts
 
   local i
   for i in 0 1 2; do
-    order=$(order_nat "${V[i]}" "${V_[i]}")
+    order=$(order_nat "${first_parts[i]}" "${second_parts[i]}")
     if [[ $order != 0 ]]; then
       echo "$order"
       return 0
     fi
   done
 
-  local prerel="${V[3]:1}" prerel_="${V_[3]:1}"
+  local prerel="${first_parts[3]:1}" prerel_="${second_parts[3]:1}"
   if [[ -z "$prerel" && -z "$prerel_" ]]; then
     echo 0
   elif [[ -z "$prerel" ]]; then
