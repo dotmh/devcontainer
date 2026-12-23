@@ -18,8 +18,8 @@ jobs:
           packages: write
           id-token: write
       steps:
-          - uses: actions/checkout@v4
-          - uses: extractions/setup-just@v3
+          - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+          - uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b # v3
             with:
               just-version: 1.42.4
           - name: Build base container
@@ -64,8 +64,8 @@ jobs:
             - devcontainer
             - devcontainer-cloud
       steps:
-        - uses: actions/checkout@v4
-        - uses: extractions/setup-just@v3
+        - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        - uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b # v3
           with:
             just-version: 1.42.4
         - name: Login into the registry
@@ -88,9 +88,9 @@ jobs:
         packages: write
         id-token: write
       steps:
-          - uses: actions/checkout@v4
+          - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
           - name: "Publish Templates"
-            uses: devcontainers/action@v1
+            uses: devcontainers/action@bef2cf2d1a019b00b45e184f83035e01bd1972f3 # v1
             with:
               publish-templates: true
               base-path-to-templates: "./devcontainers"
