@@ -10,7 +10,7 @@ trivyError := "Please make sure Trivy is installed and in your path, see https:/
 # Build a docker container
 [group("Builds")]
 build CONTAINER=devcontainer DOCKERFILE=default_dockerfile BASE=devcontainer:
-    docker build -f ./containers/{{DOCKERFILE}} . --tag {{namespace}}/{{CONTAINER}}:{{version}} --tag {{namespace}}/{{CONTAINER}}:latest --build-arg base={{BASE}}
+    docker build -f ./containers/{{DOCKERFILE}} . --tag {{namespace}}/{{CONTAINER}}:{{version}} --tag {{namespace}}/{{CONTAINER}}:latest --build-arg base={{BASE}} --build-arg base_version={{version}}
 
 # Runs a ZSH shell on a docker container
 [group("Run")]
@@ -84,4 +84,4 @@ _publish CONTAINER=devcontainer:
     docker push -a {{namespace}}/{{CONTAINER}}
 
 _setTemplatesVersion:
-    find . -name 'devcontainer-template.json' -type f -exec sed -i -E -e 's/[0-9]+\.[0-9]+\.[0-9]+/{{`\cat .version`}}/g' {} \;
+    find devcontainers \( -name 'devcontainer-template.json' -o -name Dockerfile \) -type f -exec sed -i -E -e "s/[0-9]+\.[0-9]+\.[0-9]+/$(cat .version)/g" {} \;
